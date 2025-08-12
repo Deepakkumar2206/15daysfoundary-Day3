@@ -1,66 +1,79 @@
-## Foundry
+  
+# Writing and testing a Solidity smart contract using **Foundry**.
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+## Project Overview
+The project contains:
+- A `TestContract.sol` smart contract with deposit & withdraw logic.
+- A `TestContract.t.sol` test file for validating the contract's functionality using Foundry.
 
-Foundry consists of:
-
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
+## Install Foundry (if not installed already)
 
 ```shell
-$ forge build
+curl -L https://foundry.paradigm.xyz | bash
+
+foundryup
 ```
 
-### Test
+##  Install Dependencies
 
 ```shell
-$ forge test
+forge install
 ```
 
-### Format
+## Compile the Contract
 
 ```shell
-$ forge fmt
+forge build
 ```
 
-### Gas Snapshots
+## Run tests
 
 ```shell
-$ forge snapshot
+forge test
 ```
 
-### Anvil
+## Run tests with verbose gas output
 
 ```shell
-$ anvil
+forge test -vv
 ```
 
-### Deploy
+## Run a single test by name
 
 ```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+forge test --match-test testWithdraw
 ```
 
-### Cast
+## Debug a single test
 
 ```shell
-$ cast <subcommand>
+forge test --match-test testWithdraw --debug
 ```
 
-### Help
+## Optional: Run a Local Node & Interact
 
 ```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+anvil
 ```
+## Deploy locally 
+
+```shell
+forge create src/SimpleBank.sol:SimpleBank --rpc-url http://127.0.0.1:8545 --private-key <PRIVATE_KEY>
+```
+## Use cast to interact
+
+```shell
+# read balance (call view)
+cast call <CONTRACT_ADDRESS> "getBalance()" --rpc-url http://127.0.0.1:8545
+
+# send deposit (send ETH)
+cast send <CONTRACT_ADDRESS> "deposit()" --value 1ether --private-key <PRIVATE_KEY> --rpc-url http://127.0.0.1:8545
+
+# withdraw
+cast send <CONTRACT_ADDRESS> "withdraw(uint256)" 500000000000000000 --private-key <PRIVATE_KEY> --rpc-url http://127.0.0.1:8545
+```
+## End of the Project
+
+
+
+
